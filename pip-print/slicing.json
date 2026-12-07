@@ -1,0 +1,99 @@
+{
+  "01_bones_PLA": {
+    "objects": 3,
+    "layers": 101,
+    "printer": "Bambu Lab X2D 0.4 nozzle",
+    "filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+    "layer_mm": 0.16,
+    "object_names": [
+      "01_01_proximal_phalanx",
+      "02_02_middle_phalanx",
+      "03_04_alignment_cradle"
+    ],
+    "supports": true,
+    "slicer": "BambuStudio 02.09.01.70",
+    "estimated_g": 9.41,
+    "plate_sha256": "3b658a0d4affa77f1c702bfb01e8f6a3e14226554633a96f914bb86ee24c424a",
+    "plate_warnings": ""
+  },
+  "02_tissues_TPU90A": {
+    "objects": 1,
+    "layers": 12,
+    "printer": "Bambu Lab X2D 0.4 nozzle",
+    "filament": "Bambu TPU 90A @BBL X2D 0.4 nozzle",
+    "layer_mm": 0.16,
+    "object_names": [
+      "01_03_tissue_net_flat"
+    ],
+    "supports": false,
+    "slicer": "BambuStudio 02.09.01.70",
+    "estimated_g": 0.66,
+    "plate_sha256": "7c5f100649364b4bb0a600cde1786f8517f82a5ce111f23117a6e158079537ca",
+    "plate_warnings": "",
+    "flat_net_bead_check": [
+      {
+        "z_mm": 0.2,
+        "connected_tissue": 1,
+        "through_openings": 11,
+        "min_free_radius_at_probes_mm": 0.716
+      },
+      {
+        "z_mm": 0.36,
+        "connected_tissue": 1,
+        "through_openings": 11,
+        "min_free_radius_at_probes_mm": 0.57
+      },
+      {
+        "z_mm": 0.52,
+        "connected_tissue": 1,
+        "through_openings": 11,
+        "min_free_radius_at_probes_mm": 0.585
+      },
+      {
+        "z_mm": 0.68,
+        "connected_tissue": 1,
+        "through_openings": 11,
+        "min_free_radius_at_probes_mm": 0.6
+      },
+      {
+        "z_mm": 0.84,
+        "connected_tissue": 1,
+        "through_openings": 11,
+        "min_free_radius_at_probes_mm": 0.6
+      }
+    ]
+  },
+  "03_fit_PLA": {
+    "objects": 2,
+    "layers": 77,
+    "printer": "Bambu Lab X2D 0.4 nozzle",
+    "filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+    "layer_mm": 0.16,
+    "object_names": [
+      "01_C1_proximal_bone_pair",
+      "02_C3_middle_bone_pair"
+    ],
+    "supports": true,
+    "slicer": "BambuStudio 02.09.01.70",
+    "estimated_g": 1.38,
+    "plate_sha256": "2b628f0447c3bde83f43fabb485b5c6f7032db5ac3c1877f3ec24f8e0fc52b06",
+    "plate_warnings": ""
+  },
+  "04_fit_TPU90A": {
+    "objects": 3,
+    "layers": 16,
+    "printer": "Bambu Lab X2D 0.4 nozzle",
+    "filament": "Bambu TPU 90A @BBL X2D 0.4 nozzle",
+    "layer_mm": 0.16,
+    "object_names": [
+      "01_C2_proximal_TPU_pair",
+      "02_C4_middle_TPU_pair",
+      "03_C5_bending_comb"
+    ],
+    "supports": false,
+    "slicer": "BambuStudio 02.09.01.70",
+    "estimated_g": 1.11,
+    "plate_sha256": "11906fdcfbcfbacd5be85ccce061c4c76b9f1544ce4aaa3c49c6d1209d2a1ab2",
+    "plate_warnings": ""
+  }
+}

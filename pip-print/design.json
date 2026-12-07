@@ -1,0 +1,15 @@
+{
+  "middle_shift": 0.65,
+  "proper": 1.44,
+  "accessory": 0.96,
+  "plate": 2.0,
+  "membrane": 0.88,
+  "checkrein": 1.44,
+  "dorsal": 0.88,
+  "root": 1.12,
+  "seat_depth": 0.55,
+  "seat_clearance": 0.18,
+  "hole_clearance": 0.12,
+  "head_overhang": 0.4,
+  "shoulder_play": 0.06
+}

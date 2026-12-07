@@ -1,0 +1,320 @@
+{
+  "units": "mm",
+  "meshes": {
+    "01_proximal_phalanx": {
+      "triangles": 13000,
+      "closed_components": 1,
+      "volume_mm3": 2771.569,
+      "size_mm": [
+        16.188,
+        12.377,
+        41.234
+      ],
+      "sha256": "7fc45144447cbb2d4e0ef06abc1fe22b4852254c56bd62a8a9b27f8a98946233"
+    },
+    "02_middle_phalanx": {
+      "triangles": 11824,
+      "closed_components": 1,
+      "volume_mm3": 987.114,
+      "size_mm": [
+        15.17,
+        10.761,
+        24.779
+      ],
+      "sha256": "64b42af843275797cb424c6c21bffcd0b11925da437a98db8e74d692b2bc5e01"
+    },
+    "03_tissue_net_flat": {
+      "triangles": 5812,
+      "closed_components": 1,
+      "volume_mm3": 528.866,
+      "size_mm": [
+        36.673,
+        22.32,
+        2.0
+      ],
+      "sha256": "7a413e66b9e6ae466852299d05724dbfbb1b712c930f107960e7e95546c35cbe"
+    },
+    "04_alignment_cradle": {
+      "triangles": 3980,
+      "closed_components": 1,
+      "volume_mm3": 6044.95,
+      "size_mm": [
+        16.2,
+        66.8,
+        16.2
+      ],
+      "sha256": "a8314715bea60e96ca8239e059d94f4754504ee6741a9686b359e220e2d5dbe3"
+    },
+    "C1_proximal_bone_pair": {
+      "triangles": 10154,
+      "closed_components": 1,
+      "volume_mm3": 562.39,
+      "size_mm": [
+        13.751,
+        9.906,
+        10.6
+      ],
+      "sha256": "eb0e40f2b1e7904f128ed9a5a9a552550da1e51754d8b741ddee2b71a8439365"
+    },
+    "C2_proximal_TPU_pair": {
+      "triangles": 1320,
+      "closed_components": 1,
+      "volume_mm3": 72.824,
+      "size_mm": [
+        14.853,
+        8.201,
+        1.44
+      ],
+      "sha256": "57bdca4a196496c4ca857c1ef216f0f29aea975b6e0548851c5298557c71ead3"
+    },
+    "C3_middle_bone_pair": {
+      "triangles": 10426,
+      "closed_components": 1,
+      "volume_mm3": 421.689,
+      "size_mm": [
+        15.17,
+        10.761,
+        7.1
+      ],
+      "sha256": "d877d397f6f9d06973ecbab6cb6115d8978c3cd9a39ac5a7668a8a8625157b1a"
+    },
+    "C4_middle_TPU_pair": {
+      "triangles": 1214,
+      "closed_components": 1,
+      "volume_mm3": 59.87,
+      "size_mm": [
+        13.846,
+        6.163,
+        1.44
+      ],
+      "sha256": "0500ef7f6bf4b6dad9389c4317cb095b8d7a08f0bfe5139affd04a3f9a718258"
+    },
+    "C5_bending_comb": {
+      "triangles": 116,
+      "closed_components": 1,
+      "volume_mm3": 775.352,
+      "size_mm": [
+        26.0,
+        24.0,
+        2.6
+      ],
+      "sha256": "73c37af39d563f25fb717a4b2d4d7ca192261dd9514dd3f8bdb606269efb5bf0"
+    }
+  },
+  "assembly_parts": [
+    "01_proximal_phalanx",
+    "02_middle_phalanx",
+    "03_tissue_net_flat"
+  ],
+  "temporary_tool": "04_alignment_cradle",
+  "integral_studs": 8,
+  "attachment_measurements": {
+    "P_palm": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 1.101,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 2.037,
+      "flat_hole_centre_mm": [
+        0.052,
+        12.432
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.398,
+      "min_neck_clearance_on_developed_sheet_mm": 0.117,
+      "floor_gap_mm": [
+        0.074,
+        0.13
+      ],
+      "underside_head_clearance_mm": [
+        0.055,
+        0.081
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0056
+    },
+    "P_left": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 0.983,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.282,
+      "flat_hole_centre_mm": [
+        -11.318,
+        17.007
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.343,
+      "min_neck_clearance_on_developed_sheet_mm": 0.104,
+      "floor_gap_mm": [
+        0.065,
+        0.091
+      ],
+      "underside_head_clearance_mm": [
+        0.057,
+        0.071
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0064
+    },
+    "P_right": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 0.91,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.366,
+      "flat_hole_centre_mm": [
+        10.519,
+        16.711
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.329,
+      "min_neck_clearance_on_developed_sheet_mm": 0.1,
+      "floor_gap_mm": [
+        0.068,
+        0.086
+      ],
+      "underside_head_clearance_mm": [
+        0.057,
+        0.065
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0097
+    },
+    "P_back": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 0.923,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.555,
+      "flat_hole_centre_mm": [
+        17.616,
+        14.621
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.357,
+      "min_neck_clearance_on_developed_sheet_mm": 0.11,
+      "floor_gap_mm": [
+        0.07,
+        0.084
+      ],
+      "underside_head_clearance_mm": [
+        0.058,
+        0.067
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0083
+    },
+    "M_palm": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 1.098,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.365,
+      "flat_hole_centre_mm": [
+        0.125,
+        28.856
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.391,
+      "min_neck_clearance_on_developed_sheet_mm": 0.116,
+      "floor_gap_mm": [
+        0.079,
+        0.107
+      ],
+      "underside_head_clearance_mm": [
+        0.063,
+        0.08
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0056
+    },
+    "M_left": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 1.045,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.147,
+      "flat_hole_centre_mm": [
+        -10.9,
+        28.498
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.341,
+      "min_neck_clearance_on_developed_sheet_mm": 0.101,
+      "floor_gap_mm": [
+        0.073,
+        0.09
+      ],
+      "underside_head_clearance_mm": [
+        0.061,
+        0.08
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0051
+    },
+    "M_right": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 1.15,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.085,
+      "flat_hole_centre_mm": [
+        10.667,
+        28.303
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.319,
+      "min_neck_clearance_on_developed_sheet_mm": 0.098,
+      "floor_gap_mm": [
+        0.073,
+        0.1
+      ],
+      "underside_head_clearance_mm": [
+        0.06,
+        0.075
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.003
+    },
+    "M_back": {
+      "angles_measured": 12,
+      "min_printed_eyelet_web_design_mm": 1.021,
+      "min_lift_stop_interference_at_0p45_mm_mm3": 1.46,
+      "flat_hole_centre_mm": [
+        18.147,
+        29.184
+      ],
+      "min_head_overlap_on_developed_sheet_mm": 0.361,
+      "min_neck_clearance_on_developed_sheet_mm": 0.105,
+      "floor_gap_mm": [
+        0.066,
+        0.085
+      ],
+      "underside_head_clearance_mm": [
+        0.056,
+        0.073
+      ],
+      "max_flat_vs_wrapped_bore_error_chart_mm": 0.0075
+    }
+  },
+  "paired_fit": {
+    "P": {
+      "adjacent_eyelets": 2,
+      "developed_path_mm": 7.403,
+      "mounted_path_mm": 7.405,
+      "change_percent": 0.03
+    },
+    "M": {
+      "adjacent_eyelets": 2,
+      "developed_path_mm": 7.538,
+      "mounted_path_mm": 7.527,
+      "change_percent": -0.15
+    }
+  },
+  "flat_tissue_thickness_mm": {
+    "membrane": 0.88,
+    "checkrein": 1.44,
+    "plate": 2.0,
+    "accessory": 0.96,
+    "proper": 1.44,
+    "dorsal": 0.88
+  },
+  "development_grid_edge_ratio": {
+    "minimum": 0.8324,
+    "p05": 0.9777,
+    "median": 0.9999,
+    "p95": 1.0234,
+    "maximum": 1.3524
+  },
+  "printed_mid_surface_sampled_edge_ratio": {
+    "min": 0.8699,
+    "p05": 0.9717,
+    "median": 0.9996,
+    "p95": 1.0317,
+    "max": 1.1557
+  },
+  "nominal_bone_sheet_intersection_mm3": [
+    0,
+    0
+  ],
+  "opposing_bones_min_gap_0_to_30_deg_at_1_deg_mm": 0.797,
+  "fixture_min_gaps_bones_then_sheet_mm": [
+    0.155,
+    0.311,
+    6.238
+  ],
+  "physical_test": "Pending. Installed shape is a geometric registration, not a TPU deformation or fatigue test."
+}
