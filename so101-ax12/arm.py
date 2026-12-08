@@ -14,7 +14,6 @@ SO-101 と同じ関節構成（旋回・肩・肘・手首曲げ・手首ロー�
 
 import argparse
 from importlib import import_module
-import math
 from pathlib import Path
 import sys
 
@@ -84,9 +83,20 @@ WRIST_HALF = -BODY[0]  # 板の半高。下端はロールサーボの丸い端�
 SIDE_LEN = 22.0  # ロールサーボの側面に沿う補強の長さ
 BACK_HOLES_Z = (jaw.FLANGE_HOLES_X[0] - 8, jaw.FLANGE_HOLES_X[-1])
 
-# --- リーダーの手先（座標は so101-gripper-ax12 と同じ: Z = グリッパーサーボの軸、本体は +X、握りは +Y へ伸びる） ---
-BAR_X0 = jaw.GRIP_X + 2.0  # 握りの引き金側の面
-BAR_D, BAR_BORE, BAR_END = 26.0, 16.0, 120.0  # 握りの太さ（八角の二面幅）/ 肉抜き穴の径 / 先端の Y
+# --- リーダーの手先（座標は so101-gripper-ax12 と同じ: Z = グリッパーサーボの軸、本体と握りは +X、指先は +Y） ---
+GRIP_X0 = jaw.GRIP_X + 2.0  # 握りの引き金側の面（印刷面）
+MOUNT_X1 = GRIP_X0 + 26.0  # サーボ前面に当てる壁と耳の +X 端
+GRIP_T, GRIP_R = 25.0, 8.0  # 握りの厚さ / 縁の丸め（SO-101 純正 Handle_SO101 と同じ）
+# 握りの輪郭。純正 Handle_SO101.step の中央断面をなぞった点列で、(GRIP_X0 からの +X, 壁の前面からの +Y)。
+# 手の大きさに合わせるなら点列ごと拡大縮小する。
+GRIP_TOP = [(0.0, 21.2), (8.8, 25.9), (17.2, 31.2), (25.3, 37.0), (33.4, 42.9), (41.9, 48.1), (51.1, 51.8),
+            (60.9, 53.9), (70.8, 55.0)]  # 指先側の縁。付け根 → 先端の角
+GRIP_BOTTOM = [(70.8, 55.0), (75.2, 51.0), (79.4, 46.7), (83.3, 42.2), (86.4, 37.1), (88.1, 31.5), (86.5, 25.8),
+               (82.1, 21.9), (76.7, 19.2), (71.1, 17.3), (65.4, 15.7), (59.6, 14.2), (53.8, 12.8), (48.0, 11.3),
+               (42.4, 9.5), (36.9, 7.2), (32.1, 3.7)]  # 先端を回って手首側の縁
+GRIP_TOP_DIR = ((0.90, 0.44), (1.00, 0.06))  # 縁の両端の向き（純正の接線）
+GRIP_BOTTOM_DIR = ((0.75, -0.66), (-0.70, -0.72))
+GRIP_NECK = 20.8  # 手首側の縁が壁に降りる位置
 LEVER_X, LEVER_T = jaw.GRIP_X, 8.0  # 閉じた引き金の握り側の面（印刷面）/ 厚さ
 RING_ID, RING_WALL, RING_W = 24.0, 5.0, 14.0  # 人差し指を通す輪の内径 / 肉厚 / 幅
 RING_Y = 42.0  # 輪の中心。軸から遠いほど指の移動量が増える
@@ -219,18 +229,21 @@ def wrist():
 
 
 def handle():
-    """リーダーの握り。固定爪と同じ 6 穴でグリッパーサーボの前フランジに留める（グリッパーの座標）。"""
-    y_in, half, x1 = jaw.FLANGE_Y + FIT, jaw.FIXED_HALF, BAR_X0 + BAR_D
-    part = box((BAR_X0, x1), (y_in, y_in + jaw.WALL_T), (-half, half))
+    """リーダーの握り。SO-101 純正の輪郭をなぞった板で、固定爪と同じ 6 穴でグリッパーサーボの前フランジに留める（グリッパーの座標）。"""
+    y_in, half = jaw.FLANGE_Y + FIT, jaw.FIXED_HALF
+    y0 = y_in + jaw.WALL_T
+    part = box((GRIP_X0, MOUNT_X1), (y_in, y0), (-half, half))
     for z in ((IN, half), (-half, -IN)):  # 上下のフランジに被さる耳
-        part = part.union(box((BAR_X0, x1), (jaw.FLANGE_HOLE_Y - 3, y_in), z))
+        part = part.union(box((GRIP_X0, MOUNT_X1), (jaw.FLANGE_HOLE_Y - 3, y_in), z))
     holes = cq.Workplane("XY").workplane(offset=-half).pushPoints([(x, jaw.FLANGE_HOLE_Y) for x in jaw.FLANGE_HOLES_X])
     part = part.cut(holes.circle(M2_HOLE / 2).extrude(2 * half))
-    # 握りは八角。引き金側の平面を下にして刷る。
-    c, f, mid = BAR_D / 2, BAR_D / 2 * math.tan(math.radians(22.5)), BAR_X0 + BAR_D / 2
-    octagon = [(mid + x, z) for x, z in ((c, f), (f, c), (-f, c), (-c, f), (-c, -f), (-f, -c), (f, -c), (c, -f))]
-    part = part.union(mount.xz(BAR_END).polyline(octagon).close().extrude(BAR_END - y_in))
-    return part.cut(cyl((mid, y_in + jaw.WALL_T + 2, 0), Y, BAR_BORE / 2, BAR_END))
+    top, bottom = ([(GRIP_X0 + u, y0 + v) for u, v in pts] for pts in (GRIP_TOP, GRIP_BOTTOM))
+    grip = (cq.Workplane("XY").workplane(offset=-GRIP_T / 2).moveTo(*top[0])
+            .spline(top[1:], tangents=GRIP_TOP_DIR, includeCurrent=True)
+            .spline(bottom[1:], tangents=GRIP_BOTTOM_DIR, includeCurrent=True)
+            .lineTo(GRIP_X0 + GRIP_NECK, y0).lineTo(GRIP_X0, y0).close().extrude(GRIP_T))
+    # 丸めるのは曲線の縁だけ。引き金側の面は平らなまま残し、そこを下にして刷る。
+    return part.union(grip.edges("%BSPLINE").fillet(GRIP_R))
 
 
 def trigger():
