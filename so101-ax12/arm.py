@@ -14,6 +14,7 @@ SO-101 と同じ関節構成（旋回・肩・肘・手首曲げ・手首ロー�
 
 import argparse
 from importlib import import_module
+import math
 from pathlib import Path
 import sys
 
@@ -98,8 +99,11 @@ GRIP_TOP_DIR = ((0.90, 0.44), (1.00, 0.06))  # 縁の両端の向き（純正の
 GRIP_BOTTOM_DIR = ((0.75, -0.66), (-0.70, -0.72))
 GRIP_NECK = 20.8  # 手首側の縁が壁に降りる位置
 LEVER_X, LEVER_T = jaw.GRIP_X, 8.0  # 閉じた引き金の握り側の面（印刷面）/ 厚さ
-RING_ID, RING_WALL, RING_W = 24.0, 5.0, 14.0  # 人差し指を通す輪の内径 / 肉厚 / 幅
-RING_Y = 42.0  # 輪の中心。軸から遠いほど指の移動量が増える
+# 人差し指を通す長円の輪。寸法と閉じた位置は SO-101 純正 Trigger_SO101 と同じ。
+RING_C = ((-9.2, 29.1), (-6.0, 41.7))  # 指穴の両端の円の中心（閉じた位置）
+RING_R, RING_WALL = 8.0, 6.0  # 指穴の両端の半径（幅 16）/ 肉厚
+RING_W, RING_Z = 8.0, 1.2  # 輪の幅（軸方向）/ 幅の中心をホーンの反対側へずらす量
+RING_CUT = 24.0  # 輪はサーボ軸からこの半径より内側を切り、下の開いた U にする（純正も同じ）
 BRIDGE_Y = (jaw.SWING_R + 1.0, jaw.SWING_R + 10.0)  # ホーン側の腕と引き金をつなぐ部分。サーボ本体の外を回る
 TRIGGER_OPEN = 45  # 引き金の開き角の上限
 
@@ -249,14 +253,21 @@ def handle():
 def trigger():
     """リーダーの引き金。グリッパーサーボのホーンに M2×6 ×4 で留め、輪に人差し指を通す（グリッパーの座標）。"""
     x0, z0, top = LEVER_X - LEVER_T, jaw.HORN_Z, jaw.HORN_Z + jaw.ARM_T
-    ring_x, ring_r = x0 - RING_ID / 2, RING_ID / 2 + RING_WALL
+    band = (-RING_Z - RING_W / 2, -RING_Z + RING_W / 2)  # ホーンを +Z として作るので、反対側は負
+
+    def stadium(r):
+        (x1, y1), (x2, y2) = RING_C
+        angle = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        return (cq.Workplane("XY").workplane(offset=band[0]).center((x1 + x2) / 2, (y1 + y2) / 2)
+                .slot2D(math.dist(*RING_C) + 2 * r, 2 * r, angle).extrude(RING_W))
+
     plate = cq.Workplane("XY").workplane(offset=z0)
     part = plate.polyline([(-11, 0), (x0, BRIDGE_Y[1]), (LEVER_X, BRIDGE_Y[1]), (LEVER_X, 0)]).close().extrude(jaw.ARM_T)
     part = part.union(plate.circle(11).extrude(jaw.ARM_T))
-    part = part.union(box((x0, LEVER_X), BRIDGE_Y, (-RING_W / 2, top)))
-    part = part.union(box((x0, LEVER_X), (BRIDGE_Y[1] - 1, RING_Y + ring_r), (-RING_W / 2, RING_W / 2)))
-    part = part.union(cyl((ring_x, RING_Y, -RING_W / 2), Z, ring_r, RING_W))
-    part = part.cut(cyl((ring_x, RING_Y, -top), Z, RING_ID / 2, 2 * top))
+    part = part.union(box((x0, LEVER_X), BRIDGE_Y, (band[0], top)))
+    part = part.union(stadium(RING_R + RING_WALL).cut(cyl((0, 0, band[0]), Z, RING_CUT, RING_W)))
+    part = part.union(box((x0, LEVER_X), (BRIDGE_Y[1] - 1, RING_C[1][1]), band))
+    part = part.cut(stadium(RING_R))
     # 握り側を一枚の平面にして、そこを下に刷る。ホーンの穴は平面にかからないよう 45° 回してある。
     part = part.cut(box((LEVER_X, 2 * R8), (-2 * R8, 2 * R8), (z0, top)))
     part = part.cut(plate.polarArray(R8, 45, 360, 4).circle(M2_HOLE / 2).extrude(jaw.ARM_T))
